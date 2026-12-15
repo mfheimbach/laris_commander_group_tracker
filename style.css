@@ -275,7 +275,7 @@ details[open]>summary::before{transform:rotate(90deg)}
 /* deck health */
 .detail-main{min-width:0}
 .health{background:var(--surface-2);border-color:transparent;margin-bottom:24px;padding:18px}
-.h-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:24px 28px}
+.h-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
 @media (max-width:1000px){.h-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 .h-warn{margin:0 0 14px;color:#e0a63a;font-size:.85rem;font-weight:600}
 .curve{width:100%;height:auto;display:block}
@@ -407,3 +407,5 @@ details[open]>summary::before{transform:rotate(90deg)}
 .tg.fills{background:#163428;color:#8fe0b9}
 .fills-note{font-size:.7rem;color:#8fe0b9}
 .since{font-size:.7rem;color:var(--muted)}
+
+.g-ex.g-low,.g-ex.g-high{color:#e0a63a}

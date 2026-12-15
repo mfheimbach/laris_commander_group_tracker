@@ -289,11 +289,13 @@ function health(d){
     curve[b] += e.qty; curveCards[b].push(name); mvSum += mv * e.qty;
     const p = pipCount(info(name).cost || ''); for (const c of 'WUBRG') pips[c] += p[c] * e.qty;
   }
+  const types = {};                       // card type counts, commander left out
+  for (const [name, e] of d.now) if (name !== d.cur){ const t = typeOf(name); types[t] = (types[t] || 0) + e.qty; }
   const roles = roleDefs(d).map(r => {
     const cards = [...d.now.keys()].filter(n => n !== d.cur && !isLand(n) && tagsOf(n).includes(r.tag));
     return {...r, cards, count:cards.reduce((t, n) => t + d.now.get(n).qty, 0)};
   });
-  return {size:d.size, lands, nonland, avgMv:nonland ? mvSum / nonland : 0, curve, curveCards, pips, sources, roles,
+  return {size:d.size, lands, nonland, types, avgMv:nonland ? mvSum / nonland : 0, curve, curveCards, pips, sources, roles,
     untagged:[...d.now.keys()].filter(n => !isLand(n) && !hasTags(n))};
 }
 /* ask Scryfall which rules each card matches; returns Map(name -> tags) for every name asked */

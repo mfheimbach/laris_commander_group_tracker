@@ -22,7 +22,7 @@ Open `admin.html` (linked in the page footer). It works on a phone.
 ## Tags and deck health
 Every card carries role tags (Ramp, Draw, Removal, Wipe, Counter, Tutor, Protection, Recursion) and theme tags (Dragon, Zombie, Flying, Tokens, Damage), stored in `data/tags.csv`. The site uses them for the "By role" view of a list and for the deck health panel (mana curve, role counts against typical ranges, colour balance).
 
-Tags come from Scryfall's community oracle tags via the queries in `data/tag-rules.json` (also where the typical ranges live). Saving a night tags new cards automatically; manual edits in the admin page always win. To re-tag everything from scratch: `python3 tools/autotag.py --all`.
+Tags come from Scryfall's community oracle tags via the queries in `data/tag-rules.json` (also where the typical ranges live: per role, per card type under `types`, and for lands). Saving a night tags new cards automatically; manual edits in the admin page always win. To re-tag everything from scratch: `python3 tools/autotag.py --all`.
 
 ## Links
 `?deck=dragons` (or `flyers`, `zombies`, `tokens`, `demons`) picks that deck everywhere: it is highlighted in the night recap, standings and evolution board, and opened in "The decks today" and "The next night". Add a chapter to jump there: `#latest`, `#standings`, `#evolution`, `#decks`, `#upnext`, e.g. `…/laris_commander_group_tracker/?deck=dragons#upnext`. Every chapter has a **Link** button that copies exactly that, for the deck currently picked. Old `#dragons` links still work.

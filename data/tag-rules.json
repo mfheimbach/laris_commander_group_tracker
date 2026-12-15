@@ -99,5 +99,35 @@
   "lands": [
     35,
     38
-  ]
+  ],
+  "types": {
+    "Creature": [
+      22,
+      35
+    ],
+    "Instant": [
+      4,
+      12
+    ],
+    "Sorcery": [
+      3,
+      12
+    ],
+    "Artifact": [
+      5,
+      12
+    ],
+    "Enchantment": [
+      2,
+      12
+    ],
+    "Planeswalker": [
+      0,
+      3
+    ],
+    "Battle": [
+      0,
+      2
+    ]
+  }
 }
