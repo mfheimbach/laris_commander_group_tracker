@@ -1,6 +1,7 @@
 card;tags
 Abrade;Removal,Damage
 Absorb;Counter
+Adeline, Resplendent Cathar;Tokens
 Aetherize;Wipe
 Ajani, Caller of the Pride;Tokens
 Akoum Hellkite;Removal,Dragon,Flying,Damage
@@ -17,12 +18,15 @@ Atarka, World Render;Dragon,Flying
 Aura Mutation;Removal,Tokens
 Avacyn's Pilgrim;Ramp
 Aven Gagglemaster;Flying
+Awakening Zone;Ramp,Tokens
 Azorius Signet;Ramp
+Badlands;
 Banishing Light;Removal
 Beast Within;Removal,Tokens
 Bident of Thassa;Draw
 Black Market Connections;Ramp,Draw,Tokens
 Blasphemous Act;Wipe,Damage
+Blood Crypt;
 Bloodfell Caves;
 Bloodgift Demon;Draw,Flying
 Bloodthirsty Conqueror;Flying
@@ -34,6 +38,7 @@ Breath of Malfegor;Damage
 Burnished Hart;Ramp
 Camaraderie;Draw
 Canopy Vista;
+Captain Jean-Luc Picard;Tutor,Tokens
 Caretaker's Talent;Draw
 Cartographer's Hawk;Ramp,Flying
 Cemetery Reaper;Zombie,Tokens
@@ -50,6 +55,7 @@ Citywide Bust;Wipe
 Clan Defiance;Removal,Flying,Damage
 Cleansing Nova;Wipe
 Cloudblazer;Draw,Flying
+Coastal Piracy;Draw
 Coastal Tower;
 Collective Blessing;
 Collective Unconscious;Draw
@@ -60,19 +66,24 @@ Commander's Sphere;Ramp,Draw
 Conclave Tribunal;Removal
 Condemn;Removal
 Counterspell;Counter
+Court of Grace;Draw,Flying,Tokens
 Coveted Jewel;Ramp,Draw
 Crippling Fear;Wipe
 Crucible of Fire;Dragon
 Cruel Revival;Removal,Recursion,Zombie
 Crush Contraband;Removal
+Cryptbreaker;Draw,Zombie,Tokens
+Cryptolith Rite;Ramp
 Cultivate;Ramp
 Curse of Bounty;
 Curse of Disturbance;Zombie,Tokens
 Dauntless Escort;Protection
+Dauthi Voidwalker;
 Dawn of Hope;Draw,Tokens
 Deadly Tempest;Wipe
 Death Baron;Zombie
 Deep Analysis;Draw
+Defiler of Dreams;Draw,Flying
 Demanding Dragon;Removal,Dragon,Flying,Damage
 Devouring Light;Removal
 Dictate of Heliod;
@@ -93,6 +104,7 @@ Dragonlord Ojutai;Dragon,Flying
 Dragonlord's Servant;Dragon
 Dragonmaster Outcast;Dragon,Flying,Tokens
 Dragonspeaker Shaman;Dragon
+Dragonstorm Globe;Ramp,Dragon
 Drakuseth, Maw of Flames;Removal,Dragon,Flying,Damage
 Dream Pillager;Dragon,Flying
 Dredge the Mire;Recursion
@@ -113,11 +125,15 @@ Faerie Formation;Draw,Flying,Tokens
 Faerie Mastermind;Draw,Flying
 Farhaven Elf;Ramp
 Favorable Winds;Flying
+Fblthp, Impossibly Lost;Draw
 Feed the Swarm;Removal
 Felidar Retreat;Tokens
+Fellwar Stone;Ramp
 Fiery Confluence;Wipe,Damage
+Fireglass Mentor;
 Fires of Yavimaya;
 Flameblast Dragon;Removal,Dragon,Flying,Damage
+Flawless Maneuver;Protection
 Fleshbag Marauder;Removal,Zombie
 Florian, Voldaren Scion;
 Foe-Razer Regent;Removal,Dragon,Flying,Damage
@@ -125,6 +141,7 @@ Foreboding Ruins;
 Fortified Village;
 Frontier Siege;Ramp,Removal,Dragon,Flying,Damage
 Furnace Whelp;Dragon,Flying
+Gaea's Cradle;Ramp
 Game Trail;
 Garruk's Uprising;Draw
 Generous Gift;Removal,Tokens
@@ -134,15 +151,22 @@ Ghostly Prison;
 Gideon Jura;Removal
 Gisa and Geralf;Recursion,Zombie
 Gleaming Overseer;Protection,Zombie
+Glen Elendra Archmage;Counter,Flying
+Glorybringer;Removal,Dragon,Flying,Damage
+Gold-Forged Thopteryx;Protection,Flying
 Goldspan Dragon;Ramp,Dragon,Flying
+Grand Crescendo;Protection,Tokens
+Graveborn Muse;Draw,Zombie
 Gravespawn Sovereign;Recursion,Zombie
 Gravitational Shift;Flying
 Gray Merchant of Asphodel;Zombie,Damage
 Graypelt Refuge;
 Great Oak Guardian;
+Grim Monolith;Ramp
 Grimoire of the Dead;Recursion,Zombie
 Guardian Project;Draw
 Guttersnipe;Damage
+Hallowed Fountain;
 Hanged Executioner;Removal,Flying,Tokens
 Harbinger of the Hunt;Wipe,Dragon,Flying,Damage
 Harmonize;Draw
@@ -151,6 +175,7 @@ Hate Mirage;
 Haven of the Spirit Dragon;Recursion,Dragon
 Havengul Lich;Recursion,Zombie
 Hedron Archive;Ramp,Draw
+Hellkite Charger;Dragon,Flying
 Herald's Horn;
 Heraldic Banner;Ramp
 Hoard-Smelter Dragon;Removal,Dragon,Flying
@@ -158,6 +183,7 @@ Holdout Settlement;
 Hornet Nest;Flying,Tokens
 Hornet Queen;Flying,Tokens
 Hour of Reckoning;Wipe
+Hunted Horror;Tokens
 Hunter's Insight;Draw
 Hunter's Prowess;Draw
 Idol of Oblivion;Draw,Tokens
@@ -176,8 +202,10 @@ Karametra's Favor;Ramp,Draw
 Kardur, Doomscourge;Damage
 Kazandu Refuge;
 Kazuul, Tyrant of the Cliffs;Tokens
+Kindred Discovery;Draw
 Klauth, Unrivaled Ancient;Ramp,Dragon,Flying
 Laboratory Drudge;Draw,Zombie
+Laelia, the Blade Reforged;
 Lazotep Plating;Protection,Zombie
 Lazotep Reaver;Zombie
 Leafkin Druid;Ramp
@@ -188,12 +216,14 @@ Liliana's Standard Bearer;Draw,Zombie
 Liliana, Untouched by Death;Removal,Recursion,Zombie,Damage
 Loaming Shaman;Recursion
 Lord of the Accursed;Zombie
+Lord of the Undead;Recursion,Zombie
 Lotleth Giant;Zombie,Damage
 Loyal Guardian;
 Loyal Subordinate;Zombie,Damage
 Magmaquake;Wipe,Damage
 Magmatic Force;Removal,Damage
 Maja, Bretagard Protector;Tokens
+Malcolm, Alluring Scoundrel;Draw,Recursion,Flying
 Mana Drain;Ramp,Counter
 Mana Geyser;Ramp
 March of the Multitudes;Tokens
@@ -201,7 +231,9 @@ Meandering River;
 Mentor of the Meek;Draw
 Midnight Reaper;Draw,Zombie
 Migratory Route;Tutor,Flying,Tokens
+Mind Stone;Ramp,Draw
 Mire Triton;Zombie
+Mirror Entity;
 Molten Slagheap;Ramp
 Moorland Haunt;Flying,Tokens
 Mordant Dragon;Removal,Dragon,Flying,Damage
@@ -217,14 +249,17 @@ Nullmage Shepherd;Removal
 Ob Nixilis Reignited;Draw,Removal
 Ocelot Pride;Tokens
 Ohran Frostfang;Draw
+Oketra's Monument;Tokens
 Open the Graves;Zombie,Tokens
 Overrun;
 Overseer of the Damned;Removal,Zombie,Flying,Tokens
+Oversold Cemetery;Recursion
 Overwhelming Instinct;Draw
 Parallel Lives;
 Path of Ancestry;
 Path to Exile;Ramp,Removal
 Phyrexian Arena;Draw
+Phyrexian Reclamation;Recursion
 Pilfered Plans;Draw
 Pilgrim's Eye;Tutor,Flying
 Port Town;
@@ -232,10 +267,13 @@ Prairie Stream;
 Presence of Gond;Tokens
 Primal Might;Removal,Damage
 Profane Command;Removal,Recursion
+Professional Face-Breaker;Ramp
+Promise of Power;Draw,Flying,Tokens
 Prosper, Tome-Bound;Ramp
 Provoke the Trolls;Removal,Damage
 Rakdos Charm;Removal,Damage
 Rakdos Signet;Ramp
+Rakdos, Lord of Riots;Flying
 Rakshasa Debaser;Recursion
 Rally of Wings;Flying
 Rapacious Dragon;Ramp,Dragon,Flying
@@ -277,6 +315,7 @@ Sky Diamond;Ramp
 Skycat Sovereign;Flying,Tokens
 Skyscanner;Draw,Flying
 Slate of Ancestry;Draw
+Smaug the Magnificent;Ramp,Removal,Dragon,Flying,Damage
 Smoldering Marsh;
 Sol Ring;Ramp
 Solemn Simulacrum;Ramp,Draw
@@ -285,6 +324,7 @@ Soul Snare;Removal
 Spark Reaper;Draw,Zombie
 Sphinx of Enlightenment;Draw,Flying
 Sphinx's Revelation;Draw
+Spire Garden;
 Spit Flame;Removal,Recursion,Dragon,Damage
 Spiteful Visions;Draw,Damage
 Sporemound;Tokens
@@ -292,6 +332,7 @@ Staggering Insight;Draw
 Steel Hellkite;Wipe,Dragon,Flying
 Steel-Plume Marshal;Flying
 Stensia Bloodhall;Removal,Damage
+Stomping Ground;
 Storm Herd;Flying,Tokens
 Stormfist Crusader;Draw
 Submerged Boneyard;
@@ -314,14 +355,18 @@ Temple of Deceit;
 Temple of Enlightenment;
 Temple of Malice;
 Temple of Plenty;
+Tendershoot Dryad;Tokens
 Terminate;Removal
+Terror of the Peaks;Removal,Dragon,Flying,Damage
 The Scarab God;Recursion,Zombie,Damage
 Theater of Horrors;Removal,Damage
 Thermo-Alchemist;Damage
 Thought Vessel;Ramp
+Three Visits;Ramp
 Thunderbreak Regent;Dragon,Flying,Damage
 Thunderclap Wyvern;Flying
 Thunderfoot Baloth;
+Thundermane Dragon;Dragon,Flying
 Thundermaw Hellkite;Wipe,Dragon,Flying,Damage
 Tide Skimmer;Draw,Flying
 Timber Gorge;
@@ -336,6 +381,7 @@ Tyrant's Familiar;Removal,Dragon,Flying,Damage
 Unbreathing Horde;Zombie
 Undead Augur;Draw,Zombie
 Undead Warchief;Zombie
+Underground Sea;
 Undermine;Counter
 Unleash Fury;
 Unlicensed Disintegration;Removal,Damage
@@ -351,16 +397,19 @@ Vengeful Dead;Zombie,Damage
 Verdant Force;Tokens
 Verix Bladewing;Dragon,Flying,Tokens
 Victimize;Recursion
+Vito, Thorn of the Dusk Rose;Damage
 Vitu-Ghazi, the City-Tree;Tokens
 Vizier of the Scorpion;Zombie
 Voice of Many;Draw
 Vow of Duty;Removal
+Wan Shi Tong, Librarian;Draw,Flying
 Warden of Evos Isle;Flying
 Watcher of the Spheres;Flying
 Wayfarer's Bauble;Ramp
 White Sun's Zenith;Tokens
 Wild Ricochet;
 Wildfire Devils;Recursion
+Windborn Muse;Flying
 Windreader Sphinx;Draw,Flying
 Winged Words;Draw,Flying
 Withered Wretch;Zombie

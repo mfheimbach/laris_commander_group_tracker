@@ -37,6 +37,7 @@ function parseCSV(txt){
   const head = lines.shift().split(';').map(h => h.trim().toLowerCase());
   return lines.map(l => {
     const v = l.split(';'); const o = {};
+    if (v.length > head.length) v.splice(head.length - 1, v.length, v.slice(head.length - 1).join(';'));   // a stray ; belongs to the last field
     head.forEach((h,i) => o[h] = (v[i] ?? '').trim().replace(/^"(.*)"$/,'$1'));
     return o;
   });

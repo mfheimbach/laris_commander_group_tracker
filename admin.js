@@ -321,7 +321,19 @@ async function saveMenuNow(){
   busy = 'Saving…'; renderMenuSave();
   try {
     const total = Object.values(menu).reduce((t, m) => t + m.cut.length + m.add.length, 0);
-    await commit({[FILES.next]:menuCsv()}, total ? `Next-night menu: ${plural(total, 'option')}` : 'Clear next-night menu');
+    const files = {[FILES.next]:menuCsv()};
+    // tag new options so the site can show what they do
+    const untagged = [...new Set(Object.values(menu).flatMap(m => [...m.cut, ...m.add].map(x => x.card)))].filter(n => !BASICS.has(n) && !hasTags(n));
+    if (untagged.length){
+      busy = `Tagging ${plural(untagged.length, 'card')}…`; renderMenuSave();
+      try {
+        const found = await autoTag(untagged), map = new Map(state.tags);
+        for (const [name, t] of found){ map.set(name.toLowerCase(), t); state.tagNames.set(name.toLowerCase(), name); }
+        files[FILES.tags] = tagsCsv(map);
+      } catch(e){ console.warn('auto-tag skipped', e); }
+      busy = 'Saving…'; renderMenuSave();
+    }
+    await commit(files, total ? `Next-night menu: ${plural(total, 'option')}` : 'Clear next-night menu');
     ls.set(LS_MENU, null);
     await reload(); menu = loadMenu();
     flash = {ok:true, html:'Menu saved. It shows on the site under "Up next" in about a minute.'};
@@ -358,11 +370,11 @@ function renderDecksTab(){
       <p class="tcounts">${counts.map(([r, n]) => `<span>${esc(r.label)} <b>${n}</b></span>`).join('')}</p>
       <ul class="tlist">${rows}</ul></div>
     <div class="card pad savebox sticky" id="savebox"></div>
-    <div class="card pad"><div class="sw-head"><h3 class="card-h">List for Moxfield</h3>
+    <div class="card pad"><div class="sw-head"><h3 class="card-h">Current list</h3>
       <span class="count">${d.size} cards · ${d.changed} changed</span>
       <button class="btn ghost" data-act="copy" data-deck="${d.id}">Copy list</button></div>
       <textarea readonly rows="4" id="list-${d.id}">${esc(exportList(d))}</textarea>
-      ${d.moxfield ? `<a class="hint" href="${esc(d.moxfield)}" target="_blank" rel="noopener">Open in Moxfield ↗</a>` : ''}</div>
+</div>
     <div class="card pad"><h3 class="card-h">Fix a mistake</h3>
       <p class="hint">Saved rows can be edited or deleted directly in the data files:</p>
       <p>${['changes', 'games', 'next', 'tags'].map(k => `<a href="https://github.com/${esc(repo)}/edit/${esc(branch)}/${FILES[k]}" target="_blank" rel="noopener">${FILES[k].split('/')[1]} ↗</a>`).join(' · ')}</p></div>`;

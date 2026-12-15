@@ -1,5 +1,6 @@
 /* Commander Legacy — public page. Reads top to bottom:
    headline → 1 the latest night → 2 standings → 3 how the decks evolved → 4 the decks today → 5 the next night (when a menu exists).
+   ?deck=<name> picks a deck across all chapters; #<chapter> jumps to one.
    Data and card helpers come from core.js. */
 (() => {
 'use strict';
@@ -11,6 +12,7 @@ const DEFAULT_UI = {who:'decks', metric:'wins', cards:'all', view:'type'};
 const ui = (() => { try { return Object.assign({}, DEFAULT_UI, JSON.parse(localStorage.getItem('ui-v1'))); } catch { return {...DEFAULT_UI}; } })();
 const saveUi = () => { try { localStorage.setItem('ui-v1', JSON.stringify(ui)); } catch {} };
 let activeDeck = null, menuDeck = null;
+let focus = null;      // the deck the visitor cares about: from ?deck=, or the last deck they picked
 let nightIdx = null;   // which night the recap shows (null = latest)
 
 const pips = colors => `<span class="pips">${[...colors].map(c => `<img src="https://svgs.scryfall.io/card-symbols/${c}.svg" alt="${c}">`).join('')}</span>`;
@@ -50,29 +52,74 @@ function renderHero(){
     plural(state.changes.length, 'card swap'), plural(state.players.length, 'player')].map(x => `<span>${x}</span>`).join('');
 }
 
-/* ---------- up next: the menu for the coming night ---------- */
+/* ---------- chapter 5: the next night. A short catch-up on the deck, then the options ---------- */
 function renderUpNext(){
   const decks = state.decks.filter(d => hasMenu(d.id));
   $('#upnext').hidden = $('#nav-upnext').hidden = !decks.length;
   if (!decks.length) return;
-  if (!decks.some(d => d.id === menuDeck)) menuDeck = decks[0].id;
+  if (!decks.some(d => d.id === menuDeck)) menuDeck = focus && hasMenu(focus) ? focus : decks[0].id;
   const d = deckById(menuDeck), m = state.menu[d.id];
-  const row = (x, kind) => {
+  const defs = roleDefs(d), label = Object.fromEntries(defs.map(r => [r.tag, r.label]));
+
+  // catch-up: how the deck works, how it did last time, what changed lately, where it is thin
+  const lastGame = [...state.games].reverse().find(g => g.decks.includes(d.id));
+  const seat = lastGame && lastGame.seats.find(x => x.deck === d.id);
+  const last = lastGame ? `<p class="cu-line">${lastGame.winner === d.id ? '<span class="gold">★ Won</span>' : 'Played'} on night ${nightNo(lastGame.date)}${seat && seat.player ? ` by <b>${esc(seat.player)}</b>` : ''} <span class="soft">· ${fmtShort(lastGame.date)}</span></p>`
+    : `<p class="cu-line soft">Not played yet.</p>`;
+  const recent = [...new Set(d.swaps.map(c => c.date))].slice(-2).reverse().map(date =>
+    `<div class="cu-night"><span class="cu-n">Night ${nightNo(date)}</span><ul>${d.swaps.filter(c => c.date === date).map(c =>
+      `<li><button class="link plain" data-swap="${state.changes.indexOf(c)}"><span class="o">${esc(c.out)}</span> → <b>${esc(c.in)}</b></button></li>`).join('')}</ul></div>`).join('');
+  let gaps = '', low = new Set();
+  if (ready()){
+    const h = health(d);
+    const rows = [{label:'Lands', count:h.lands, typical:state.rules.lands}, ...h.roles.filter(r => r.typical && !r.theme)];
+    rows.forEach(r => { if (status(r.count, r.typical).cls === 'low' && r.tag) low.add(r.tag); });
+    const theme = h.roles.find(r => r.theme);
+    gaps = `<div class="cu-gaps">${theme ? `<span class="gap">${esc(theme.label)} <b>${theme.count}</b></span>` : ''}${rows.map(r => {
+      const st = status(r.count, r.typical);
+      return `<span class="gap ${st.cls}" title="typical ${rangeText(r.typical)}">${st.cls === 'low' ? '↓ ' : st.cls === 'high' ? '↑ ' : ''}${esc(r.label)} <b>${r.count}</b></span>`;
+    }).join('')}</div><p class="note">↓ fewer than a typical deck runs, ↑ more. Details in <a href="#decks" data-goto-deck="${d.id}">The decks today</a>.</p>`;
+  }
+
+  const tile = (x, kind) => {
+    const t = tagsOf(x.card).filter(k => label[k]);
+    const fills = kind === 'add' ? t.filter(k => low.has(k)) : [];
+    const e = kind === 'cut' ? d.now.get(x.card) : null;
+    const since = kind === 'cut' ? (e && e.added ? `Came in on night ${nightNo(e.added)}` : 'In the deck from the start') : '';
     const gc = kind === 'add' && info(x.card).gc;
-    return `<li><button class="opt" data-card="${esc(x.card)}" data-why="${esc(x.reason)}">${pic(x.card, 'small', 'opt-img')}
-      <span class="opt-txt"><b>${esc(x.card)}</b>${gc ? ` <span class="gc" title="${FLAG_TEXT.gc}">🔥 Game Changer</span>` : ''}${x.reason ? `<small>${esc(x.reason)}</small>` : ''}</span></button></li>`;
+    return `<li class="ot"><button class="c ot-img" data-card="${esc(x.card)}" data-why="${esc(x.reason)}">${pic(x.card, 'small')}</button>
+      <div class="ot-txt"><b>${esc(x.card)}</b>${gc ? ` <span class="gc" title="${FLAG_TEXT.gc}">🔥 Game Changer</span>` : ''}
+        ${x.reason ? `<p>${esc(x.reason)}</p>` : ''}
+        <div class="ot-meta">${t.map(k => `<span class="tg${fills.includes(k) ? ' fills' : ''}">${esc(label[k])}</span>`).join('')}${fills.length ? '<span class="fills-note">fills a gap</span>' : ''}${since ? `<span class="since">${since}</span>` : ''}</div>
+      </div></li>`;
   };
+  const n = m.picks;
   $('#upnext-body').innerHTML = `
-    <div class="chips" role="tablist">${decks.map(x => `<button class="chip${x.id === d.id ? ' on' : ''}" role="tab" aria-selected="${x.id === d.id}" data-menu="${x.id}" style="--c:${x.color}">${dot(x.color)}${esc(x.name)}</button>`).join('')}</div>
-    <div class="card pad menu" style="--c:${d.color}">
-      <div class="menu-head"><p class="brief">${m.brief ? `“${esc(m.brief)}”` : `Options for the ${esc(d.name)}`}</p>
-        <span class="pill">Swap ${m.picks} ${m.picks === 1 ? 'card' : 'cards'}</span></div>
-      <div class="menu-cols">
-        <div><h3 class="card-h">Could go · ${m.cut.length}</h3><ul class="opts">${m.cut.map(x => row(x, 'cut')).join('') || '<li class="hint">Open choice.</li>'}</ul></div>
-        <div><h3 class="card-h">Could come in · ${m.add.length}</h3><ul class="opts">${m.add.map(x => row(x, 'add')).join('') || '<li class="hint">Open choice.</li>'}</ul></div>
+    <div class="up-pick" role="tablist">${decks.map(x => `<button class="up-tab${x.id === d.id ? ' on' : ''}" role="tab" aria-selected="${x.id === d.id}" data-menu="${x.id}" style="--c:${x.color}">
+      <span class="up-art" style="${img(x.cur, 'art') ? `background-image:url('${esc(img(x.cur, 'art'))}')` : ''}"></span>
+      <span class="up-tl"><b>${esc(x.name)}</b><small>${esc(x.cur)}</small></span></button>`).join('')}</div>
+    <div class="up-grid" style="--c:${d.color}">
+      <aside class="card pad catchup">
+        <h3 class="card-h">Catch up</h3>
+        <div class="cu-head"><button class="c" data-card="${esc(d.cur)}">${pic(d.cur, 'small', 'cu-cmd')}</button>
+          <div><h4 class="cu-name">${esc(d.name)} ${pips(d.colors)}</h4><p class="cu-cmdname">${esc(d.cur)}</p></div></div>
+        ${d.about ? `<p class="cu-about">${esc(d.about)}</p>` : ''}
+        ${last}
+        ${recent ? `<p class="mini-h">Changed lately</p>${recent}` : ''}
+        ${gaps ? `<p class="mini-h">The deck right now</p>${gaps}` : ''}
+      </aside>
+      <div class="card pad choose">
+        ${m.brief ? `<p class="mini-h">This round's goal</p><p class="brief">${esc(m.brief)}</p>` : ''}
+        <ol class="up-how"><li>Pick <b>${n}</b> ${n === 1 ? 'card' : 'cards'} to take out</li><li>Pick <b>${n}</b> to put in</li><li>Bring your picks and a reason to the next night</li></ol>
+        <div class="menu-cols">
+          <div><h3 class="card-h">Could go <span class="soft">· ${m.cut.length}</span></h3><ul class="ots">${m.cut.map(x => tile(x, 'cut')).join('') || '<li class="hint">Your choice: any card in the deck.</li>'}</ul></div>
+          <div><h3 class="card-h">Could come in <span class="soft">· ${m.add.length}</span></h3><ul class="ots">${m.add.map(x => tile(x, 'add')).join('') || '<li class="hint">Your choice: any card in the deck\'s colours.</li>'}</ul></div>
+        </div>
+        <p class="note">Tap a card to read it. Tags show what a card does; <span class="tg fills">green</span> ones fill a gap from the catch-up.</p>
       </div>
     </div>`;
-  $('#upnext-body').querySelectorAll('[data-menu]').forEach(b => b.onclick = () => { menuDeck = b.dataset.menu; renderUpNext(); });
+  $('#upnext-body').querySelectorAll('[data-menu]').forEach(b => b.onclick = () => setFocus(b.dataset.menu));
+  $('#upnext-body').querySelectorAll('[data-goto-deck]').forEach(a => a.onclick = e => { e.preventDefault(); setFocus(a.dataset.gotoDeck); goTo('decks'); });
   bindCards($('#upnext-body'));
 }
 
@@ -89,7 +136,7 @@ function renderNight(){
       ${games.length > 1 ? `<p class="mini-h">Game ${gi+1}</p>` : ''}
       <ul class="seats">${[...g.seats].sort((a,b) => (b.deck === g.winner) - (a.deck === g.winner)).map(st => {
         const d = deckById(st.deck), won = g.winner === st.deck;
-        return `<li class="${won ? 'won' : ''}" style="--c:${d.color}">
+        return `<li class="${won ? 'won' : ''}${st.deck === focus ? ' focus' : ''}" style="--c:${d.color}">
           <button class="seat-cmd c" data-card="${esc(cmdAt(d, date))}">${pic(cmdAt(d, date), 'art', 'seat-art')}</button>
           <span class="seat-who"><b>${esc(st.player || '—')}</b><span>${dot(d.color)}${esc(d.name)}</span></span>
           ${won ? '<span class="crown" title="Winner">★ Winner</span>' : ''}</li>`;
@@ -97,10 +144,10 @@ function renderNight(){
     : `<p class="hint">No game this night, only deck changes.</p>`;
 
   const swapsBy = state.decks.map(d => ({d, sw: d.swaps.filter(s => s.date === date)})).filter(x => x.sw.length)
-    .sort((a,b) => (played.has(b.d.id) - played.has(a.d.id)));
+    .sort((a,b) => ((b.d.id === focus) - (a.d.id === focus)) || (played.has(b.d.id) - played.has(a.d.id)));
   const changes = swapsBy.length ? swapsBy.map(({d, sw}) => {
     const quote = sw.map(s => s.note).find(Boolean);
-    return `<div class="night-deck" style="--c:${d.color}">
+    return `<div class="night-deck${d.id === focus ? ' focus' : ''}" style="--c:${d.color}">
       <div class="nd-head">${dot(d.color)}<b>${esc(d.name)}</b><span>${plural(sw.length, 'swap')}</span></div>
       <div class="nd-cards">${sw.map(s => `<button class="swap-in${s.isCmd ? ' cmd' : ''}" data-swap="${state.changes.indexOf(s)}" title="${esc(s.out)} → ${esc(s.in)}">${pic(s.in, 'small')}${s.isCmd ? '<span class="tag">Commander</span>' : ''}</button>`).join('')}</div>
       ${quote ? `<p class="quote">“${esc(quote)}”</p>` : ''}</div>`;
@@ -129,13 +176,14 @@ function renderTimeline(){
     ? `<div class="tl-colhead"><b>Start</b><span>Out of the box</span></div>`
     : `<button class="tl-colhead tl-night${i - 1 === sel ? ' sel' : ''}" data-n="${i - 1}" title="Open night ${i} in chapter 1"><b>Night ${i}</b><span>${fmtShort(c)}</span></button>`).join('');
   for (const d of state.decks){
-    h += `<div class="tl-label" style="--c:${d.color}">${dot(d.color)}<span>${esc(d.name)}</span></div>`;
+    const dim = focus && d.id !== focus ? ' dim' : focus ? ' focus' : '';
+    h += `<div class="tl-label${dim}" style="--c:${d.color}">${dot(d.color)}<span>${esc(d.name)}</span></div>`;
     h += cols.map((c, i) => {
-      if (i === 0) return `<div class="tl-cell"><button class="c tl-start" data-card="${esc(d.commander0)}" title="${esc(d.commander0)}">${pic(d.commander0, 'small', 'thumb')}</button></div>`;
+      if (i === 0) return `<div class="tl-cell${dim}"><button class="c tl-start" data-card="${esc(d.commander0)}" title="${esc(d.commander0)}">${pic(d.commander0, 'small', 'thumb')}</button></div>`;
       const won = state.games.some(g => g.date === c && g.winner === d.id);
       const played = state.games.some(g => g.date === c && g.decks.includes(d.id));
       const sw = d.swaps.filter(s => s.date === c);
-      return `<div class="tl-cell${won ? ' tl-won' : ''}${i - 1 === sel ? ' sel' : ''}${played ? '' : ' tl-out'}">${won ? '<span class="tl-star" title="Won this night">★</span>' : ''}${sw.map(s =>
+      return `<div class="tl-cell${dim}${won ? ' tl-won' : ''}${i - 1 === sel ? ' sel' : ''}${played ? '' : ' tl-out'}">${won ? '<span class="tl-star" title="Won this night">★</span>' : ''}${sw.map(s =>
         `<button class="swap${s.isCmd ? ' cmdswap' : ''}" data-swap="${state.changes.indexOf(s)}" title="${esc(s.out || '—')} → ${esc(s.in || '—')}">
           ${s.out ? pic(s.out, 'small', 'out') : ''}${s.in ? pic(s.in, 'small', 'in') : ''}</button>`).join('')}</div>`;
     }).join('');
@@ -151,7 +199,7 @@ function renderTimeline(){
 function bars(rows){
   return `<ol class="ranking">` + rows.map(r => {
     const rate = r.played ? r.wins / r.played : 0, exp = r.played ? r.expected / r.played : 0;
-    return `<li style="--c:${r.color}">
+    return `<li class="${r.focus ? 'focus' : ''}" style="--c:${r.color}">
       <span class="rk">${r.rank}</span>
       <div class="rk-body">
         <div class="rk-top">${dot(r.color)}<b>${esc(r.label)}</b><span class="rk-rec"><b>${r.wins}</b> / ${plural(r.played,'game')}</span></div>
@@ -181,7 +229,7 @@ function renderStandings(){
   const cx = crossStats();
   const rows = ui.who === 'players'
     ? ranked(state.players.map(p => ({label:p, color:pColor(p), ...playerStats(p), sub:subLine(cx.forPlayer(p), 'player')})))
-    : ranked(state.decks.map(d => ({label:d.name, color:d.color, ...deckStats(d), sub:subLine(cx.forDeck(d.id), 'deck')})));
+    : ranked(state.decks.map(d => ({label:d.name, color:d.color, focus:d.id === focus, ...deckStats(d), sub:subLine(cx.forDeck(d.id), 'deck')})));
 
   host.innerHTML = `<div class="st-grid">
       <div><h3 class="card-h">Ranking</h3>${bars(rows)}
@@ -209,7 +257,7 @@ function matrix(cx){
 function chartSeries(cols){
   const ents = ui.who === 'players'
     ? state.players.map(p => ({label:p, color:pColor(p), seat:g => g.seats.some(s => s.player === p), won:g => g.winnerPlayer === p}))
-    : state.decks.map(d => ({label:d.name, color:d.color, seat:g => g.decks.includes(d.id), won:g => g.winner === d.id}));
+    : state.decks.map(d => ({label:d.name, color:d.color, id:d.id, seat:g => g.decks.includes(d.id), won:g => g.winner === d.id}));
   return ents.map(e => {
     let acc = 0;
     const v = cols.map((c,i) => {
@@ -240,8 +288,10 @@ function drawChart(){
     s += cols.map((c,i) => show(i) ? `<text x="${x(i)}" y="${H-6}" text-anchor="middle" class="tick">${i ? 'N' + nightNo(c) : 'Start'}</text>` : '').join('');
     series.forEach((sr, k) => {
       const off = (k - (series.length-1)/2) * 1.6;   // nudge so tied lines stay visible
-      s += `<polyline points="${sr.v.map((v,i) => `${x(i)},${y(v)+off}`).join(' ')}" fill="none" stroke="${sr.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const fade = focus && sr.id && sr.id !== focus ? ' opacity=".3"' : '', w = focus && sr.id === focus ? 3.5 : 2;
+      s += `<g${fade}><polyline points="${sr.v.map((v,i) => `${x(i)},${y(v)+off}`).join(' ')}" fill="none" stroke="${sr.color}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
       if (n <= 16) s += sr.v.map((v,i) => `<circle cx="${x(i)}" cy="${y(v)+off}" r="3.5" fill="${sr.color}" stroke="var(--surface)" stroke-width="2"/>`).join('');
+      s += '</g>';
     });
     const hw = n > 1 ? (W - pl - pr) / (n - 1) : W;
     s += cols.map((c,i) => `<rect class="hit" data-i="${i}" x="${x(i) - hw/2}" y="0" width="${hw}" height="${H}" fill="transparent"/>`).join('');
@@ -267,16 +317,39 @@ function drawChart(){
 }
 
 /* ---------- the decks today: deck cards are the tabs ---------- */
+/* ---------- deck focus + links: ?deck=dragons#upnext opens any chapter with that deck picked ---------- */
+const CHAPTERS = ['latest', 'standings', 'evolution', 'decks', 'upnext'];
 const deckSlug = d => d.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-function deckFromHash(){
+const findDeckKey = k => { k = String(k || '').toLowerCase(); return k ? state.decks.find(d => d.id === k || deckSlug(d) === k) : null; };
+function readUrl(){
   const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-  return state.decks.find(d => d.id === h || deckSlug(d) === h);
+  const legacy = findDeckKey(h);                                   // old links: #dragons
+  const d = findDeckKey(new URLSearchParams(location.search).get('deck')) || legacy;
+  return {deck:d ? d.id : null, chapter:CHAPTERS.includes(h) ? h : legacy ? 'decks' : null};
 }
-function selectDeck(id, scroll){
-  activeDeck = id; renderStrip(); renderDetail();
-  try { history.replaceState(null, '', '#' + deckSlug(deckById(id))); } catch {}
-  if (scroll) $('#decks').scrollIntoView({behavior:'smooth'});
+const linkTo = ch => location.origin + location.pathname + (focus ? '?deck=' + deckSlug(deckById(focus)) : '') + (ch ? '#' + ch : '');
+function writeUrl(){
+  const h = location.hash.slice(1).toLowerCase();
+  try { history.replaceState(null, '', linkTo(CHAPTERS.includes(h) ? h : findDeckKey(h) ? 'decks' : h)); } catch {}
 }
+function setFocus(id){
+  focus = id || null;
+  if (focus){ activeDeck = focus; if (hasMenu(focus)) menuDeck = focus; }
+  writeUrl(); renderAll();
+}
+const goTo = ch => { const el = document.getElementById(ch); if (el) el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+function renderFocus(){
+  const d = focus && deckById(focus);
+  $('#nav-focus').innerHTML = d ? `<span class="focus-chip" style="--c:${d.color}">${dot(d.color)}${esc(d.name)}<button aria-label="Stop highlighting ${esc(d.name)}" title="Stop highlighting">×</button></span>` : '';
+  if (d) $('#nav-focus button').onclick = () => setFocus(null);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-share]'); if (!b) return;
+  const url = linkTo(b.dataset.share), span = b.querySelector('span'), d = focus && deckById(focus);
+  try { await navigator.clipboard.writeText(url); span.textContent = d ? `Copied, with ${d.name}` : 'Copied'; }
+  catch { prompt('Copy this link:', url); }
+  setTimeout(() => span.textContent = 'Link', 1800);
+});
 function renderStrip(){
   $('#deck-strip').innerHTML = state.decks.map(d => {
     const s = deckStats(d);
@@ -285,7 +358,7 @@ function renderStrip(){
       <div class="body"><h3>${esc(d.name)}</h3><p class="cmd">${esc(d.cur)}</p>
         <p class="meta">${plural(s.wins,'win')} · ${d.changed} of ${d.size} cards new</p></div></button>`;
   }).join('');
-  document.querySelectorAll('.deck-card').forEach(b => b.onclick = () => selectDeck(b.dataset.deck));
+  document.querySelectorAll('.deck-card').forEach(b => b.onclick = () => setFocus(b.dataset.deck));
 }
 
 /* ---------- deck health: curve, roles against typical counts, colour balance ---------- */
@@ -394,10 +467,7 @@ function renderDetail(){
         ${cx.most ? `<dt>Played most by</dt><dd>${esc(joinNames(cx.most.names))}</dd>` : ''}
         ${cx.best ? `<dt>Wins with</dt><dd>${esc(joinNames(cx.best.names))}</dd>` : ''}
       </dl>
-      <div class="side-links">
-        <button class="mox" data-act="copy-link">Copy link to this deck</button>
-        ${d.moxfield ? `<a class="mox" href="${esc(d.moxfield)}" target="_blank" rel="noopener">Moxfield ↗</a>` : ''}
-      </div>
+      ${d.about ? `<p class="side-about">${esc(d.about)}</p>` : ''}
       <h4 class="card-h hist-h">History</h4>${log}
     </aside>
     <div class="detail-main">${healthPanel(d)}
@@ -412,12 +482,6 @@ function renderDetail(){
     const g = document.getElementById('grp-' + b.dataset.role);
     if (g) g.scrollIntoView({behavior:'smooth', block:'start'});
   });
-  $('#deck-detail').querySelector('[data-act=copy-link]').onclick = async e => {
-    const url = location.href.split('#')[0] + '#' + deckSlug(d), btn = e.currentTarget;
-    try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied ✓'; }
-    catch { prompt('Copy this link:', url); }
-    setTimeout(() => btn.textContent = 'Copy link to this deck', 1600);
-  };
   const tip = $('#tip'), h = health(d);
   $('#deck-detail').querySelectorAll('.cv').forEach(g => {
     g.onmousemove = e => { const i = +g.dataset.i; if (!h.curve[i]) return;
@@ -447,21 +511,22 @@ $('#modal').onclick = e => { if (e.target.id === 'modal' || e.target.id === 'mod
 addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 let lastNarrow = innerWidth < 600;
 addEventListener('resize', () => { const n = innerWidth < 600; if (n !== lastNarrow){ lastNarrow = n; renderTimeline(); } });
-addEventListener('hashchange', () => { const d = deckFromHash(); if (d && d.id !== activeDeck) selectDeck(d.id, true); });
+addEventListener('hashchange', () => { const u = readUrl(); if (u.deck && u.deck !== focus){ setFocus(u.deck); goTo(u.chapter || 'decks'); } });
 
 /* ---------- boot ---------- */
 function renderAll(){
-  renderHero(); renderNight(); renderStandings(); renderTimeline(); renderStrip(); renderDetail(); renderUpNext();
+  renderFocus(); renderHero(); renderNight(); renderStandings(); renderTimeline(); renderStrip(); renderDetail(); renderUpNext();
   const w = $('#warnings');
   if (state.warnings.length){ w.hidden = false; w.innerHTML = '<b>Data check:</b><br>' + [...new Set(state.warnings)].map(esc).join('<br>'); }
 }
 load().then(() => {
   if (state.site.title){ $('#site-title').textContent = $('#nav-brand').textContent = document.title = state.site.title; }
-  const linked = deckFromHash();
-  activeDeck = (linked || state.decks[0]).id;
-  renderAll();                                   // fast first paint
-  if (linked) $('#decks').scrollIntoView();
-  return loadCards().finally(() => { renderAll(); if (linked) $('#decks').scrollIntoView(); });   // then real images + card data
+  const u = readUrl();
+  focus = u.deck; activeDeck = focus || state.decks[0].id; menuDeck = focus;
+  if (focus) writeUrl();                         // turns old #dragons links into ?deck=dragons#decks
+  const land = () => { if (u.chapter) document.getElementById(u.chapter)?.scrollIntoView(); };
+  renderAll(); land();                           // fast first paint
+  return loadCards().finally(() => { renderAll(); land(); });   // then real images + card data
 }).catch(e => {
   document.querySelector('main').innerHTML = `<p class="warn">Could not load data: ${esc(e.message)}</p>`;
 });

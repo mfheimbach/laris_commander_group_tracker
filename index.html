@@ -8,12 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202611242230">
+<link rel="stylesheet" href="style.css?v=202612151055">
 </head>
 <body>
 <nav class="topnav" aria-label="Sections">
   <div class="wrap nav-inner">
     <a class="brand" href="#top" id="nav-brand">Commander Legacy</a>
+    <span id="nav-focus"></span>
     <div class="nav-links">
       <a href="#latest">Latest night</a>
       <a href="#standings">Standings</a>
@@ -38,6 +39,7 @@
   <section id="latest" aria-labelledby="latest-h">
     <div class="section-head">
       <div><p class="kicker">Chapter 1</p><h2 id="latest-h">The latest night</h2></div>
+      <button class="share" data-share="latest" title="Copy a link to this chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Link</span></button>
     </div>
     <div id="night"></div>
   </section>
@@ -46,7 +48,7 @@
   <section id="standings" aria-labelledby="st-h">
     <div class="section-head">
       <div><p class="kicker">Chapter 2</p><h2 id="st-h">Standings</h2></div>
-      <div id="who-toggle"></div>
+      <div class="head-ctl"><div id="who-toggle"></div><button class="share" data-share="standings" title="Copy a link to this chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Link</span></button></div>
     </div>
     <div class="standings card" id="standings-body"></div>
   </section>
@@ -55,7 +57,7 @@
   <section id="evolution" aria-labelledby="ev-h">
     <div class="section-head">
       <div><p class="kicker">Chapter 3</p><h2 id="ev-h">How the decks evolved</h2></div>
-      <p class="hint">Every swap, night by night. Faded card out, bright card in. Tap a swap to compare, a night to open it.</p>
+      <div class="head-ctl"><p class="hint">Every swap, night by night. Faded card out, bright card in. Tap a swap to compare, a night to open it.</p><button class="share" data-share="evolution" title="Copy a link to this chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Link</span></button></div>
     </div>
     <div class="timeline-scroll card">
       <div class="timeline" id="timeline"></div>
@@ -66,7 +68,7 @@
   <section id="decks" aria-labelledby="deck-h">
     <div class="section-head">
       <div><p class="kicker">Chapter 4</p><h2 id="deck-h">The decks today</h2></div>
-      <p class="hint">Pick a deck to see its list and history.</p>
+      <div class="head-ctl"><p class="hint">Pick a deck to see its list and history.</p><button class="share" data-share="decks" title="Copy a link to this chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Link</span></button></div>
     </div>
     <div class="deck-strip" id="deck-strip" role="tablist"></div>
     <div id="deck-detail"></div>
@@ -76,7 +78,7 @@
   <section id="upnext" aria-labelledby="up-h" hidden>
     <div class="section-head">
       <div><p class="kicker">Chapter 5</p><h2 id="up-h">The next night</h2></div>
-      <p class="hint">The options per deck. Have a look, form an opinion, argue in the chat.</p>
+      <div class="head-ctl"><p class="hint">Pick a deck, catch up on it, then choose what goes and what comes in.</p><button class="share" data-share="upnext" title="Copy a link to this chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Link</span></button></div>
     </div>
     <div id="upnext-body"></div>
   </section>
@@ -96,7 +98,7 @@
 </div>
 <div class="tip" id="tip" hidden></div>
 
-<script src="core.js?v=202611242230"></script>
-<script src="app.js?v=202611242230"></script>
+<script src="core.js?v=202612151055"></script>
+<script src="app.js?v=202612151055"></script>
 </body>
 </html>

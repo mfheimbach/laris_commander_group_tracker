@@ -5,8 +5,8 @@
     "colors": "WU",
     "commander": "Isperia, Supreme Judge",
     "pilot": "",
-    "moxfield": "https://moxfield.com/decks/4Q9cz_jghUWpugMUvVvnPg",
-    "theme": "Flying"
+    "theme": "Flying",
+    "about": "Lots of small flyers that attack over blockers. Dragonlord Ojutai can't be targeted while untapped and digs for a card whenever it hits a player."
   },
   {
     "id": "chaos",
@@ -14,8 +14,8 @@
     "colors": "BR",
     "commander": "Kardur, Doomscourge",
     "pilot": "",
-    "moxfield": "https://moxfield.com/decks/SS1FP1cEiUKbPgDXgpxqlw",
-    "theme": "Damage"
+    "theme": "Damage",
+    "about": "Opponents keep losing life from many small sources. Florian turns that lost life into extra cards after combat."
   },
   {
     "id": "grave",
@@ -23,8 +23,8 @@
     "colors": "UB",
     "commander": "Gisa and Geralf",
     "pilot": "",
-    "moxfield": "https://moxfield.com/decks/jUsNywcDTEOObBYyu_VJcA",
-    "theme": "Zombie"
+    "theme": "Zombie",
+    "about": "Fill the board with zombies and bring creatures back from graveyards. The Scarab God drains every opponent each upkeep, more with more zombies."
   },
   {
     "id": "tokens",
@@ -32,8 +32,8 @@
     "colors": "GW",
     "commander": "Emmara, Soul of the Accord",
     "pilot": "",
-    "moxfield": "https://moxfield.com/decks/_j-4DSYte0iocP5Z65tTGQ",
-    "theme": "Tokens"
+    "theme": "Tokens",
+    "about": "Go wide with many small creatures, then make them all bigger. Selvala gives you mana and life, and everyone draws, so watch who profits."
   },
   {
     "id": "dragons",
@@ -41,7 +41,7 @@
     "colors": "RG",
     "commander": "Atarka, World Render",
     "pilot": "",
-    "moxfield": "https://moxfield.com/decks/UAgfGCZKqUqccw0fE_HRbA",
-    "theme": "Dragon"
+    "theme": "Dragon",
+    "about": "Ramp into big dragons and hit hard. Atarka gives every attacking dragon double strike."
   }
 ]
