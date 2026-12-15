@@ -66,6 +66,11 @@ grave;add;Cryptbreaker;1-drop that makes zombies and draws
 grave;add;Grim Monolith;Fast mana
 grave;add;Mind Stone;2-mana rock that draws later
 grave;add;Fellwar Stone;2-mana rock in our colours
+grave;add;Propaganda;Pillowfort: every attack on us costs {2} per creature
+grave;add;No Mercy;Whatever hits us dies
+grave;add;Wonder;Flying for the whole team while it sits in the graveyard
+grave;add;Whip of Erebos;Lifelink for the team, reanimates a creature each turn
+grave;add;Dreadhorde Invasion;Free growing Zombie Army every upkeep
 grave;add;Underground Sea;Untapped dual
 tokens;brief;;Token makers that need no attack and no mana; survive wipes
 tokens;picks;3;

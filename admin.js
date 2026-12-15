@@ -278,6 +278,19 @@ function menuRow(d, kind, x, i){
     <input data-f="reason" data-kind="${kind}" data-i="${i}" value="${esc(x.reason)}" placeholder="Why? (optional)">
     <button class="icon-btn sm" data-act="menu-del" data-kind="${kind}" data-i="${i}" aria-label="Remove ${esc(x.card)}">×</button></li>`;
 }
+/* every card that could come in, all decks, ready to paste into a proxy printer */
+function printList(){
+  return state.decks.filter(x => menu[x.id].add.length)
+    .map(x => `${x.name}\n${menu[x.id].add.map(a => `1 ${a.card}`).join('\n')}`).join('\n\n');
+}
+function printCard(){
+  const txt = printList(), n = Object.values(menu).reduce((t, m) => t + m.add.length, 0);
+  return `<div class="card pad"><div class="sw-head"><h3 class="card-h">Print list · all decks</h3>
+      <span class="count">${plural(n, 'card')} to print</span>
+      <button class="btn ghost" data-act="copy-print" ${n ? '' : 'disabled'}>Copy</button></div>
+    <p class="hint">Every card that could come in, grouped by deck, one "1 Card name" per line. Cuts are left out: they're already printed.</p>
+    <textarea readonly rows="10" id="print-list">${esc(txt)}</textarea></div>`;
+}
 function renderMenuTab(){
   const d = deckById(menuDeck) || state.decks[0], m = menu[d.id];
   const side = (kind, title, list, ph) => `<div class="card pad">
@@ -296,7 +309,8 @@ function renderMenuTab(){
       <label class="inline">Swaps this round <input type="number" min="1" max="10" data-f="picks" value="${m.picks}"></label></div>
     ${side('cut', 'Could go', 'dl-deck-' + d.id, 'Card from the deck…')}
     ${side('add', 'Could come in', 'dl-sf', 'Search any card…')}
-    <div class="card pad savebox" id="savebox"></div>`;
+    <div class="card pad savebox" id="savebox"></div>
+    ${printCard()}`;
   renderMenuSave();
 }
 function renderMenuSave(){
@@ -506,6 +520,10 @@ document.addEventListener('click', async e => {
       const ta = $('#list-' + d.id);
       try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand('copy'); }
       b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = 'Copy list', 1500); break; }
+    case 'copy-print': {
+      const ta = $('#print-list');
+      try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand('copy'); }
+      b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = 'Copy', 1500); break; }
   }
 });
 document.addEventListener('input', e => { if (e.target.setCustomValidity) e.target.setCustomValidity(''); }, true);

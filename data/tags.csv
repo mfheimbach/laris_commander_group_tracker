@@ -106,6 +106,7 @@ Dragonmaster Outcast;Dragon,Flying,Tokens
 Dragonspeaker Shaman;Dragon
 Dragonstorm Globe;Ramp,Dragon
 Drakuseth, Maw of Flames;Removal,Dragon,Flying,Damage
+Dreadhorde Invasion;Tokens,Zombie
 Dream Pillager;Dragon,Flying
 Dredge the Mire;Recursion
 Drumhunter;Ramp,Draw
@@ -245,6 +246,7 @@ Negate;Counter
 Neheb, the Eternal;Ramp,Zombie
 Nihil Spellbomb;Draw
 Nissa's Expedition;Ramp
+No Mercy;Removal,Protection
 Nullmage Shepherd;Removal
 Ob Nixilis Reignited;Draw,Removal
 Ocelot Pride;Tokens
@@ -269,6 +271,7 @@ Primal Might;Removal,Damage
 Profane Command;Removal,Recursion
 Professional Face-Breaker;Ramp
 Promise of Power;Draw,Flying,Tokens
+Propaganda;Protection
 Prosper, Tome-Bound;Ramp
 Provoke the Trolls;Removal,Damage
 Rakdos Charm;Removal,Damage
@@ -406,6 +409,7 @@ Wan Shi Tong, Librarian;Draw,Flying
 Warden of Evos Isle;Flying
 Watcher of the Spheres;Flying
 Wayfarer's Bauble;Ramp
+Whip of Erebos;Recursion
 White Sun's Zenith;Tokens
 Wild Ricochet;
 Wildfire Devils;Recursion
@@ -413,5 +417,6 @@ Windborn Muse;Flying
 Windreader Sphinx;Draw,Flying
 Winged Words;Draw,Flying
 Withered Wretch;Zombie
+Wonder;Flying
 Worn Powerstone;Ramp
 Zombie Apocalypse;Wipe,Recursion,Zombie
