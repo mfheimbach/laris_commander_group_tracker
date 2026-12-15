@@ -409,3 +409,7 @@ details[open]>summary::before{transform:rotate(90deg)}
 .since{font-size:.7rem;color:var(--muted)}
 
 .g-ex.g-low,.g-ex.g-high{color:#e0a63a}
+.h-why{margin:0 0 16px;font-size:.86rem;color:var(--text-2);line-height:1.5}
+.h-why b{color:var(--text);font-weight:600}
+.h-why{margin:0 0 16px;font-size:.86rem;color:var(--text-2);line-height:1.5}
+.h-why b{color:var(--text);font-weight:600}

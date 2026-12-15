@@ -261,10 +261,16 @@ const hasTags = n => state.tags.has(String(n).toLowerCase());
 const isLand = n => BASICS.has(n) || typeOf(n) === 'Land';
 const themeOf = d => d.theme && state.rules.themes[d.theme] ? {tag:d.theme, ...state.rules.themes[d.theme]} : null;
 /* groups for the "by role" view: the deck's theme first, then the functional roles */
+/* a deck's own targets (decks.json "targets") win over the general typical ranges in tag-rules.json */
+const deckTarget = (d, kind, key) => d.targets && d.targets[kind] && key in d.targets[kind] ? d.targets[kind][key] : undefined;
+const landRange = d => (d.targets && d.targets.lands) || state.rules.lands || [35, 38];
+const typeRanges = d => [...Object.entries({...(state.rules.types || {}), ...((d.targets && d.targets.types) || {})}), ['Land', landRange(d)]];
 function roleDefs(d){
   const t = themeOf(d);
-  return [...(t ? [{tag:t.tag, label:t.label, typical:state.rules.themeTypical || [8, null], theme:true,
-      explain:'8 or more and it becomes a pattern you can count on'}] : []), ...state.rules.roles];
+  const pick = (tag, fallback) => { const v = deckTarget(d, 'roles', tag); return v === undefined ? fallback : v; };
+  return [...(t ? [{tag:t.tag, label:t.label, typical:pick(t.tag, state.rules.themeTypical || [8, null]), theme:true,
+      explain:'8 or more and it becomes a pattern you can count on'}] : []),
+    ...state.rules.roles.map(r => ({...r, typical:pick(r.tag, r.typical)}))];
 }
 /* count of each mana symbol colour in a cost; hybrid counts for both halves */
 function pipCount(cost){
@@ -364,7 +370,7 @@ function crossStats(){
 }
 
 return {$, esc, state, FILES, HEAD, TYPE_ORDER, BASICS, FLAG_TEXT,
-  tagsOf, hasTags, isLand, themeOf, roleDefs, health, autoTag, tagsCsv,
+  tagsOf, hasTags, isLand, themeOf, roleDefs, health, autoTag, tagsCsv, landRange, typeRanges,
   fmtDate, fmtShort, joinNames, plural, dot, field, parseCSV, fetchText,
   load, loadCards, lookup, autocomplete, info, flags, img, pic, typeOf, ready:() => cardsReady,
   deckById, findDeck, inDeck, hasMenu, nightNo, pColor, cmdAt, exportList,

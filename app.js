@@ -6,7 +6,7 @@
 'use strict';
 const {$, esc, state, TYPE_ORDER, BASICS, FLAG_TEXT, fmtDate, fmtShort, joinNames, plural, dot,
        load, loadCards, info, img, pic, typeOf, ready, deckById, hasMenu, nightNo, pColor, cmdAt,
-       deckStats, playerStats, crossStats, tagsOf, isLand, roleDefs, health} = CL;
+       deckStats, playerStats, crossStats, tagsOf, isLand, roleDefs, health, landRange, typeRanges} = CL;
 
 const DEFAULT_UI = {who:'decks', metric:'wins', cards:'all', view:'type'};
 const ui = (() => { try { return Object.assign({}, DEFAULT_UI, JSON.parse(localStorage.getItem('ui-v1'))); } catch { return {...DEFAULT_UI}; } })();
@@ -72,13 +72,14 @@ function renderUpNext(){
   let gaps = '', low = new Set();
   if (ready()){
     const h = health(d);
-    const rows = [{label:'Lands', count:h.lands, typical:state.rules.lands}, ...h.roles.filter(r => r.typical && !r.theme)];
+    const rows = [{label:'Lands', count:h.lands, typical:landRange(d)}, ...h.roles.filter(r => r.typical && !r.theme)];
     rows.forEach(r => { if (status(r.count, r.typical).cls === 'low' && r.tag) low.add(r.tag); });
-    const theme = h.roles.find(r => r.theme);
-    gaps = `<div class="cu-gaps">${theme ? `<span class="gap">${esc(theme.label)} <b>${theme.count}</b></span>` : ''}${rows.map(r => {
+    const theme = h.roles.find(r => r.theme), tst = theme ? status(theme.count, theme.typical) : null;
+    if (tst && tst.cls === 'low') low.add(theme.tag);
+    gaps = `<div class="cu-gaps">${theme ? `<span class="gap ${tst.cls}" title="target ${rangeText(theme.typical)}">${tst.cls === 'low' ? '↓ ' : ''}${esc(theme.label)} <b>${theme.count}</b></span>` : ''}${rows.map(r => {
       const st = status(r.count, r.typical);
-      return `<span class="gap ${st.cls}" title="typical ${rangeText(r.typical)}">${st.cls === 'low' ? '↓ ' : st.cls === 'high' ? '↑ ' : ''}${esc(r.label)} <b>${r.count}</b></span>`;
-    }).join('')}</div><p class="note">↓ fewer than a typical deck runs, ↑ more. Details in <a href="#decks" data-goto-deck="${d.id}">The decks today</a>.</p>`;
+      return `<span class="gap ${st.cls}" title="target ${rangeText(r.typical)}">${st.cls === 'low' ? '↓ ' : st.cls === 'high' ? '↑ ' : ''}${esc(r.label)} <b>${r.count}</b></span>`;
+    }).join('')}</div><p class="note">↓ below this deck's target, ↑ above it. Details in <a href="#decks" data-goto-deck="${d.id}">The decks today</a>.</p>`;
   }
 
   const tile = (x, kind) => {
@@ -372,8 +373,6 @@ function status(n, typical){
 }
 const TYPE_LABEL = {Creature:'Creatures', Instant:'Instants', Sorcery:'Sorceries', Artifact:'Artifacts', Enchantment:'Enchantments', Planeswalker:'Planeswalkers', Battle:'Battles', Land:'Lands'};
 const typeLabel = t => TYPE_LABEL[t] || t;
-/* typical ranges per card type, in list order; lands come from rules.lands */
-const typeRanges = () => [...Object.entries(state.rules.types || {}), ['Land', state.rules.lands || [35, 38]]];
 const rangeText = t => !t ? '' : t[1] == null ? `${t[0]}+` : `${t[0]}–${t[1]}`;
 function healthPanel(d){
   const h = health(d);
@@ -392,17 +391,17 @@ function healthPanel(d){
     return `<li><button class="role ${st.cls}" data-role="${esc(r.tag)}" title="${esc(r.explain || '')}">
       <span class="r-name">${r.theme ? '<b>' + esc(r.label) + '</b>' : esc(r.label)}</span>
       <span class="r-n">${r.count}</span>
-      <span class="r-typ" title="typical">${r.typical ? rangeText(r.typical) : ''}</span>
+      <span class="r-typ" title="target">${r.typical ? rangeText(r.typical) : ''}</span>
       <span class="r-st">${st.icon ? `${st.icon} ${st.text}` : ''}</span></button></li>`; };
   const roles = `<ul class="roles">
       ${h.roles[0] && h.roles[0].theme ? roleRow(h.roles[0]) : ''}
       ${h.roles.filter(r => !r.theme && (r.typical || r.count)).map(roleRow).join('')}
     </ul>`;
   // card types against typical counts
-  const typeRows = typeRanges().map(([t, typical]) => {
+  const typeRows = typeRanges(d).map(([t, typical]) => {
     const n = t === 'Land' ? h.lands : (h.types[t] || 0), st = status(n, typical);
     if (!n && !typical[0]) return '';
-    return `<li><button class="role ${st.cls}" data-type="${t === 'Land' ? '__lands' : t}" title="Typical: ${rangeText(typical)}">
+    return `<li><button class="role ${st.cls}" data-type="${t === 'Land' ? '__lands' : t}" title="Target: ${rangeText(typical)}">
       <span class="r-name">${typeLabel(t)}</span><span class="r-n">${n}</span>
       <span class="r-typ">${rangeText(typical)}</span><span class="r-st">${st.icon ? `${st.icon} ${st.text}` : ''}</span></button></li>`;
   }).join('');
@@ -418,10 +417,11 @@ function healthPanel(d){
       <span class="col-n">${Math.round(p * 100)}% · ${Math.round(s * 100)}%</span></div>`;
   }).join('');
   const warn = h.size !== 100 ? `<p class="h-warn">⚠ ${h.size} cards instead of 100</p>` : '';
-  return `<div class="card pad health">${warn}<div class="h-grid">
+  const why = d.targets && d.targets.why ? `<p class="h-why"><b>Targets for this deck:</b> ${esc(d.targets.why)}</p>` : '';
+  return `<div class="card pad health">${warn}${why}<div class="h-grid">
       <div><h4 class="card-h">Mana curve</h4>${curve}<p class="note">Average ${h.avgMv.toFixed(1)} mana · ${h.nonland} spells, without commander</p></div>
-      <div><h4 class="card-h">Card types <span class="soft">· count · typical</span></h4><ul class="roles">${typeRows}</ul><p class="note">The commander isn't counted; artifact creatures count as creatures. Before cutting a land or a creature, check its row stays in range.${other ? ` ${other} card${other === 1 ? '' : 's'} not loaded yet.` : ''}</p></div>
-      <div><h4 class="card-h">What the deck does <span class="soft">· count · typical</span></h4>${roles}<p class="note">Tap a row to see those cards. Typical counts are a rough guide, not rules.</p></div>
+      <div><h4 class="card-h">Card types <span class="soft">· count · target</span></h4><ul class="roles">${typeRows}</ul><p class="note">The commander isn't counted; artifact creatures count as creatures. Before cutting a land or a creature, check its row stays in range.${other ? ` ${other} card${other === 1 ? '' : 's'} not loaded yet.` : ''}</p></div>
+      <div><h4 class="card-h">What the deck does <span class="soft">· count · target</span></h4>${roles}<p class="note">Tap a row to see those cards. Counts come from card tags, so treat one off as fine.</p></div>
       ${cols.length > 1 ? `<div><h4 class="card-h">Colour balance</h4>${colours}<p class="note">Top bar: share of mana symbols in costs. Bottom: share of lands that make that colour. Big gaps cause colour trouble.</p></div>` : ''}
     </div></div>`;
 }
@@ -454,10 +454,10 @@ function renderDetail(){
     for (const c of cards) (groups[typeOf(c.name)] = groups[typeOf(c.name)] || []).push(c);
     for (const g of TYPE_ORDER){
       if (!groups[g] || g === 'Commander') continue;
-      const typical = typeRanges().find(([t]) => t === g)?.[1];
+      const typical = typeRanges(d).find(([t]) => t === g)?.[1];
       const n = groups[g].reduce((t, c) => t + c.qty, 0), st = typical && !onlyNew ? status(n, typical) : null;
       main += group(g === 'Land' ? '__lands' : g, g === 'Other' && !ready() ? 'Cards' : typeLabel(g), groups[g],
-        st ? ` <small class="g-ex g-${st.cls}">typical ${rangeText(typical)}${st.cls !== 'ok' ? ` · ${st.icon} ${st.text}` : ''}</small>` : '');
+        st ? ` <small class="g-ex g-${st.cls}">target ${rangeText(typical)}${st.cls !== 'ok' ? ` · ${st.icon} ${st.text}` : ''}</small>` : '');
     }
   }
   if (!onlyNew && d.removed.length) main += `<details class="group gy"><summary><h4>Swapped out <span>${d.removed.length}</span></h4></summary><div class="grid">${d.removed.map(r => cardBtn({name:r.name, qty:1})).join('')}</div></details>`;

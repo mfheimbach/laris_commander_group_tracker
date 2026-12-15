@@ -6,7 +6,66 @@
     "commander": "Isperia, Supreme Judge",
     "pilot": "",
     "theme": "Flying",
-    "about": "Lots of small flyers that attack over blockers. Dragonlord Ojutai can't be targeted while untapped and digs for a card whenever it hits a player."
+    "about": "Lots of small flyers that attack over blockers. Dragonlord Ojutai can't be targeted while untapped and digs for a card whenever it hits a player.",
+    "targets": {
+      "why": "Pillowfort and cheap flyers that draw on hit: a lower curve, few wipes, room for counterspells.",
+      "lands": [
+        36,
+        37
+      ],
+      "types": {
+        "Creature": [
+          24,
+          32
+        ],
+        "Instant": [
+          8,
+          14
+        ],
+        "Sorcery": [
+          2,
+          8
+        ],
+        "Artifact": [
+          5,
+          10
+        ],
+        "Enchantment": [
+          5,
+          12
+        ],
+        "Planeswalker": [
+          0,
+          2
+        ]
+      },
+      "roles": {
+        "Flying": [
+          24,
+          null
+        ],
+        "Ramp": [
+          8,
+          10
+        ],
+        "Draw": [
+          10,
+          16
+        ],
+        "Removal": [
+          7,
+          10
+        ],
+        "Wipe": [
+          0,
+          1
+        ],
+        "Counter": [
+          4,
+          7
+        ]
+      }
+    }
   },
   {
     "id": "chaos",
@@ -15,7 +74,66 @@
     "commander": "Kardur, Doomscourge",
     "pilot": "",
     "theme": "Damage",
-    "about": "Opponents keep losing life from many small sources. Florian turns that lost life into extra cards after combat."
+    "about": "Opponents keep losing life from many small sources. Florian turns that lost life into extra cards after combat.",
+    "targets": {
+      "why": "Cheap bodies that make opponents lose life early, so Florian fires from turn 3. The curve has to come down, not the land count go up.",
+      "lands": [
+        36,
+        38
+      ],
+      "types": {
+        "Creature": [
+          28,
+          36
+        ],
+        "Instant": [
+          5,
+          12
+        ],
+        "Sorcery": [
+          3,
+          8
+        ],
+        "Artifact": [
+          4,
+          9
+        ],
+        "Enchantment": [
+          2,
+          8
+        ],
+        "Planeswalker": [
+          0,
+          3
+        ]
+      },
+      "roles": {
+        "Damage": [
+          12,
+          null
+        ],
+        "Ramp": [
+          8,
+          10
+        ],
+        "Draw": [
+          8,
+          12
+        ],
+        "Removal": [
+          6,
+          9
+        ],
+        "Wipe": [
+          0,
+          1
+        ],
+        "Protection": [
+          3,
+          null
+        ]
+      }
+    }
   },
   {
     "id": "grave",
@@ -24,7 +142,66 @@
     "commander": "Gisa and Geralf",
     "pilot": "",
     "theme": "Zombie",
-    "about": "Fill the board with zombies and bring creatures back from graveyards. The Scarab God drains every opponent each upkeep, more with more zombies."
+    "about": "Fill the board with zombies and bring creatures back from graveyards. The Scarab God drains every opponent each upkeep, more with more zombies.",
+    "targets": {
+      "why": "A wide zombie board that comes back after wipes: lots of zombies, steady card draw, rocks for the curve.",
+      "lands": [
+        35,
+        37
+      ],
+      "types": {
+        "Creature": [
+          30,
+          40
+        ],
+        "Instant": [
+          3,
+          10
+        ],
+        "Sorcery": [
+          3,
+          10
+        ],
+        "Artifact": [
+          5,
+          10
+        ],
+        "Enchantment": [
+          4,
+          10
+        ],
+        "Planeswalker": [
+          0,
+          2
+        ]
+      },
+      "roles": {
+        "Zombie": [
+          30,
+          null
+        ],
+        "Ramp": [
+          8,
+          11
+        ],
+        "Draw": [
+          12,
+          16
+        ],
+        "Removal": [
+          6,
+          9
+        ],
+        "Wipe": [
+          0,
+          2
+        ],
+        "Recursion": [
+          8,
+          null
+        ]
+      }
+    }
   },
   {
     "id": "tokens",
@@ -33,7 +210,66 @@
     "commander": "Emmara, Soul of the Accord",
     "pilot": "",
     "theme": "Tokens",
-    "about": "Go wide with many small creatures, then make them all bigger. Selvala gives you mana and life, and everyone draws, so watch who profits."
+    "about": "Go wide with many small creatures, then make them all bigger. Selvala gives you mana and life, and everyone draws, so watch who profits.",
+    "targets": {
+      "why": "Selvala already brings mana and cards, so less ramp and draw. Instead: token makers and protection for the board.",
+      "lands": [
+        36,
+        37
+      ],
+      "types": {
+        "Creature": [
+          26,
+          34
+        ],
+        "Instant": [
+          5,
+          12
+        ],
+        "Sorcery": [
+          3,
+          10
+        ],
+        "Artifact": [
+          4,
+          10
+        ],
+        "Enchantment": [
+          6,
+          14
+        ],
+        "Planeswalker": [
+          0,
+          2
+        ]
+      },
+      "roles": {
+        "Tokens": [
+          20,
+          null
+        ],
+        "Ramp": [
+          8,
+          10
+        ],
+        "Draw": [
+          10,
+          13
+        ],
+        "Removal": [
+          5,
+          8
+        ],
+        "Wipe": [
+          0,
+          1
+        ],
+        "Protection": [
+          4,
+          null
+        ]
+      }
+    }
   },
   {
     "id": "dragons",
@@ -42,6 +278,61 @@
     "commander": "Atarka, World Render",
     "pilot": "",
     "theme": "Dragon",
-    "about": "Ramp into big dragons and hit hard. Atarka gives every attacking dragon double strike."
+    "about": "Ramp into big dragons and hit hard. Atarka gives every attacking dragon double strike.",
+    "targets": {
+      "why": "Big dragons, plain sorcery-speed play: many lands and plenty of ramp, no combat tricks, no wipes that hit her own board.",
+      "lands": [
+        38,
+        40
+      ],
+      "types": {
+        "Creature": [
+          26,
+          36
+        ],
+        "Instant": [
+          0,
+          6
+        ],
+        "Sorcery": [
+          3,
+          10
+        ],
+        "Artifact": [
+          5,
+          10
+        ],
+        "Enchantment": [
+          3,
+          10
+        ],
+        "Planeswalker": [
+          0,
+          2
+        ]
+      },
+      "roles": {
+        "Dragon": [
+          20,
+          null
+        ],
+        "Ramp": [
+          11,
+          15
+        ],
+        "Draw": [
+          8,
+          13
+        ],
+        "Removal": [
+          6,
+          10
+        ],
+        "Wipe": [
+          0,
+          1
+        ]
+      }
+    }
   }
 ]
