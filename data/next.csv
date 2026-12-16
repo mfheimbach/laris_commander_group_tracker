@@ -1,1 +1,113 @@
 deck;kind;card;reason
+flight;brief;;Draw on hit, cheap flyers and pillowfort. Anthem birds that die two turns later go
+flight;picks;3;
+flight;cut;Inspired Sphinx;Overpriced for three cards
+flight;cut;Staggering Insight;Aura on one creature, dies with it
+flight;cut;Steel-Plume Marshal;5-mana 3/3, bonus only while it survives
+flight;cut;Kangee, Sky Warden;5-mana 3/3, bonus only while it survives
+flight;cut;Crush Contraband;4-mana sorcery, Disenchant and Gift already cover it
+flight;cut;Pilgrim's Eye;3 mana for a 1/1 and a land to hand
+flight;cut;Tranquil Cove;Always enters tapped
+flight;cut;Faerie Formation;5 mana, the token ability needs mana we don't have spare
+flight;cut;Hedron Archive;4-mana rock, too slow for the curve
+flight;cut;Empyrean Eagle;Anthem bird, the bonus dies with it
+flight;add;Coastal Piracy;Every flyer that connects draws a card
+flight;add;Fblthp, Impossibly Lost;2-mana Coastal Piracy: draw two when we hit
+flight;add;Malcolm, Alluring Scoundrel;2-mana flash flyer, loots on hit
+flight;add;Gold-Forged Thopteryx;2-mana flyer, gives Ojutai ward 2
+flight;add;Mirror Entity;Turns any board of birds into a real threat
+flight;add;Glen Elendra Archmage;Counters wipes, comes back once
+flight;add;Hallowed Fountain;Untapped dual
+flight;add;Reconnaissance Mission;A second Coastal Piracy, cycles when it's dead
+flight;add;Mockingbird;Cheap early, copies the best creature on the table late
+flight;add;Medomai the Ageless;Extra turn every time it connects
+chaos;brief;;More bodies, more life loss, better lands
+chaos;picks;3;
+chaos;cut;Bloodfell Caves;Always enters tapped
+chaos;cut;Wild Ricochet;Too situational
+chaos;cut;Magmatic Force;7 mana for a pinger
+chaos;cut;Kaervek the Merciless;7 mana
+chaos;cut;Hate Mirage;Temporary
+chaos;cut;Scythe Specter;7 mana
+chaos;cut;Dredge the Mire;Depends on opponents' graveyards
+chaos;cut;Akoum Refuge;Always enters tapped
+chaos;cut;Mana Geyser;Ramp only on a big turn
+chaos;cut;Geode Rager;6 mana, needs land drops to do anything
+chaos;add;Rakdos, Lord of Riots;Cheap big demon once anyone lost life
+chaos;add;Fireglass Mentor;Card advantage on a 2-drop
+chaos;add;Laelia, the Blade Reforged;Grows and draws on attack
+chaos;add;Professional Face-Breaker;Treasure and card advantage on hit
+chaos;add;Hunted Horror;7/7 for 2, hand the Centaurs to whoever is furthest behind
+chaos;add;Promise of Power;Five cards or a big flying demon
+chaos;add;Badlands;Untapped dual
+chaos;add;Exquisite Blood;Every life an opponent loses comes back to us; with Vito it doesn't stop
+chaos;add;Marauding Blight-Priest;3-mana body: every lifegain drains the table
+chaos;add;Blood Artist;2-mana body that drains on every death, wipes included
+grave;brief;;Draw and a way back from a full graveyard, rocks for the curve
+grave;picks;3;
+grave;cut;Laboratory Drudge;Needs a full graveyard first
+grave;cut;Withered Wretch;Slow graveyard hate
+grave;cut;Overseer of the Damned;6 mana, small effect
+grave;cut;Eternal Skylord;Small effect
+grave;cut;Vela the Night-Clad;Fix the curve first
+grave;cut;Gleaming Overseer;Small effect
+grave;cut;Vizier of the Scorpion;Small effect
+grave;cut;Lazotep Plating;Narrow protection
+grave;cut;Gravespawn Sovereign;6 mana, needs a big board
+grave;cut;Dismal Backwater;Always enters tapped
+grave;add;Oversold Cemetery;Creatures back from the graveyard every turn
+grave;add;Phyrexian Reclamation;Creatures back from the graveyard on demand
+grave;add;Lord of the Undead;Lord and zombie recursion
+grave;add;Graveborn Muse;Draws a card per zombie each turn
+grave;add;Kindred Discovery;Draws on every zombie that enters or attacks
+grave;add;Cryptbreaker;1-drop that makes zombies and draws
+grave;add;Mind Stone;2-mana rock that draws later
+grave;add;Fellwar Stone;2-mana rock in our colours
+grave;add;Wonder;Flying for the whole team while it sits in the graveyard
+grave;add;Whip of Erebos;Lifelink for the team, reanimates a creature each turn
+grave;add;Dreadhorde Invasion;Free growing Zombie Army every upkeep
+grave;add;Watery Grave;Untapped dual
+tokens;brief;;Token makers that need no attack and no mana, survive wipes
+tokens;picks;3;
+tokens;cut;Graypelt Refuge;Always enters tapped
+tokens;cut;Commander's Sphere;Slow rock
+tokens;cut;Harvest Season;Narrow
+tokens;cut;Overwhelming Instinct;Needs attacks
+tokens;cut;Citywide Bust;Narrow wipe
+tokens;cut;Great Oak Guardian;Combat trick on a 6-drop
+tokens;cut;Valor in Akros;Temporary anthem
+tokens;cut;Elfhame Palace;Always enters tapped
+tokens;cut;Jade Mage;3 mana per token
+tokens;cut;Selesnya Guildmage;4 mana per token
+tokens;add;Captain Jean-Luc Picard;Free tokens without attacking
+tokens;add;Oketra's Monument;Free token per creature spell
+tokens;add;Court of Grace;Free flyer every turn
+tokens;add;Awakening Zone;Free token every turn, ramps too
+tokens;add;Flawless Maneuver;Free protection from a wipe
+tokens;add;Cryptolith Rite;Every token taps for mana
+tokens;add;Gaea's Cradle;Huge mana with a token board
+tokens;add;Akroma's Will;Protects the whole board, or swings for the win
+tokens;add;Anointed Procession;Doubles every token
+tokens;add;Temple Garden;Untapped dual
+dragons;brief;;More and better dragons, non-dragons and 7-drops go
+dragons;picks;3;
+dragons;cut;Timber Gorge;Always enters tapped
+dragons;cut;Shivan Oasis;Enters tapped late
+dragons;cut;Frontier Siege;Slow ramp
+dragons;cut;Commander's Sphere;Slow rock
+dragons;cut;Sweltering Suns;Weak wipe
+dragons;cut;Chain Reaction;Weak wipe
+dragons;cut;Dragonkin Berserker;Weak dragon
+dragons;cut;Rugged Highlands;Always enters tapped
+dragons;cut;Foe-Razer Regent;7-drop
+dragons;cut;Fires of Yavimaya;Not a dragon, Boots and Greaves give haste
+dragons;add;Glorybringer;Removal every other turn
+dragons;add;Hellkite Charger;Extra combats
+dragons;add;Dragonstorm Globe;Ramp for dragons
+dragons;add;Three Visits;2-mana ramp
+dragons;add;Lightning Greaves;Haste and protection
+dragons;add;Stomping Ground;Untapped dual
+dragons;add;Spire Garden;Untapped dual
+dragons;add;Lathliss, Dragon Queen;A 5/5 dragon for every dragon we cast
+dragons;add;Ganax, Astral Hunter;A Treasure for every dragon
+dragons;add;Twinflame Tyrant;Doubles all our damage

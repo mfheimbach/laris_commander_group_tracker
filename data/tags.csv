@@ -6,8 +6,10 @@ Aetherize;Wipe
 Ajani, Caller of the Pride;Tokens
 Akoum Hellkite;Removal,Dragon,Flying,Damage
 Akoum Refuge;
+Akroma's Will;Protection
 Ambition's Cost;Draw
 Angler Turtle;
+Anointed Procession;Tokens
 Arcane Signet;Ramp
 Archfiend of Depravity;Wipe,Flying
 Archon of Redemption;Flying
@@ -26,6 +28,7 @@ Beast Within;Removal,Tokens
 Bident of Thassa;Draw
 Black Market Connections;Ramp,Draw,Tokens
 Blasphemous Act;Wipe,Damage
+Blood Artist;Damage
 Blood Crypt;
 Bloodfell Caves;
 Bloodgift Demon;Draw,Flying
@@ -122,6 +125,7 @@ Eternal Skylord;Zombie,Flying
 Eternal Witness;Recursion
 Ever-Watching Threshold;Draw
 Explosion of Riches;Draw,Damage
+Exquisite Blood;Damage
 Faerie Formation;Draw,Flying,Tokens
 Faerie Mastermind;Draw,Flying
 Farhaven Elf;Ramp
@@ -144,6 +148,7 @@ Frontier Siege;Ramp,Removal,Dragon,Flying,Damage
 Furnace Whelp;Dragon,Flying
 Gaea's Cradle;Ramp
 Game Trail;
+Ganax, Astral Hunter;Dragon,Ramp,Flying
 Garruk's Uprising;Draw
 Generous Gift;Removal,Tokens
 Geode Rager;
@@ -207,6 +212,7 @@ Kindred Discovery;Draw
 Klauth, Unrivaled Ancient;Ramp,Dragon,Flying
 Laboratory Drudge;Draw,Zombie
 Laelia, the Blade Reforged;
+Lathliss, Dragon Queen;Dragon,Tokens,Flying
 Lazotep Plating;Protection,Zombie
 Lazotep Reaver;Zombie
 Leafkin Druid;Ramp
@@ -227,14 +233,17 @@ Maja, Bretagard Protector;Tokens
 Malcolm, Alluring Scoundrel;Draw,Recursion,Flying
 Mana Drain;Ramp,Counter
 Mana Geyser;Ramp
+Marauding Blight-Priest;Damage
 March of the Multitudes;Tokens
 Meandering River;
+Medomai the Ageless;Flying
 Mentor of the Meek;Draw
 Midnight Reaper;Draw,Zombie
 Migratory Route;Tutor,Flying,Tokens
 Mind Stone;Ramp,Draw
 Mire Triton;Zombie
 Mirror Entity;
+Mockingbird;Flying
 Molten Slagheap;Ramp
 Moorland Haunt;Flying,Tokens
 Mordant Dragon;Removal,Dragon,Flying,Damage
@@ -282,6 +291,7 @@ Rally of Wings;Flying
 Rapacious Dragon;Ramp,Dragon,Flying
 Read the Bones;Draw
 Reclamation Sage;Removal
+Reconnaissance Mission;Draw
 Reign of the Pit;Removal,Flying,Tokens
 Remorseful Cleric;Flying
 Return of the Wildspeaker;Draw
@@ -380,6 +390,7 @@ Tranquil Cove;
 Tranquil Expanse;
 Trostani Discordant;Tokens
 True Conviction;
+Twinflame Tyrant;Dragon,Damage,Flying
 Tyrant's Familiar;Removal,Dragon,Flying,Damage
 Unbreathing Horde;Zombie
 Undead Augur;Draw,Zombie
