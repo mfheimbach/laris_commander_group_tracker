@@ -26,9 +26,9 @@ Badlands;
 Banishing Light;Removal
 Beast Within;Removal,Tokens
 Bident of Thassa;Draw
+Bitterblossom;Tokens,Flying
 Black Market Connections;Ramp,Draw,Tokens
 Blasphemous Act;Wipe,Damage
-Blood Artist;Damage
 Blood Crypt;
 Bloodfell Caves;
 Bloodgift Demon;Draw,Flying
@@ -88,6 +88,7 @@ Death Baron;Zombie
 Deep Analysis;Draw
 Defiler of Dreams;Draw,Flying
 Demanding Dragon;Removal,Dragon,Flying,Damage
+Desecration Demon;Flying
 Devouring Light;Removal
 Dictate of Heliod;
 Dictate of the Twin Gods;
@@ -169,6 +170,7 @@ Graypelt Refuge;
 Great Oak Guardian;
 Grim Monolith;Ramp
 Grimoire of the Dead;Recursion,Zombie
+Griselbrand;Draw,Flying
 Guardian Project;Draw
 Guttersnipe;Damage
 Hallowed Fountain;
@@ -232,7 +234,6 @@ Maja, Bretagard Protector;Tokens
 Malcolm, Alluring Scoundrel;Draw,Recursion,Flying
 Mana Drain;Ramp,Counter
 Mana Geyser;Ramp
-Marauding Blight-Priest;Damage
 March of the Multitudes;Tokens
 Meandering River;
 Medomai the Ageless;Flying
@@ -282,7 +283,6 @@ Promise of Power;Draw,Flying,Tokens
 Propaganda;Protection
 Prosper, Tome-Bound;Ramp
 Provoke the Trolls;Removal,Damage
-Qarsi Revenant;Flying
 Rakdos Charm;Removal,Damage
 Rakdos Signet;Ramp
 Rakdos, Lord of Riots;Flying
@@ -402,6 +402,7 @@ Unlicensed Disintegration;Removal,Damage
 Unstable Obelisk;Ramp,Removal
 Urborg Volcano;
 Urza's Incubator;
+Valgavoth, Harrower of Souls;Draw,Flying
 Valor in Akros;
 Vampire Nighthawk;Flying
 Vampiric Rites;Draw

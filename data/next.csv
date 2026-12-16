@@ -39,10 +39,11 @@ chaos;add;Laelia, the Blade Reforged;Grows and draws on attack
 chaos;add;Professional Face-Breaker;Treasure and card advantage on hit
 chaos;add;Hunted Horror;7/7 for 2, hand the Centaurs to whoever is furthest behind
 chaos;add;Promise of Power;Five cards or a big flying demon
+chaos;add;Griselbrand;Draws seven, or a 7/7 lifelink flyer
 chaos;add;Badlands;Untapped dual
-chaos;add;Qarsi Revenant;3-mana 3/3 flyer with deathtouch and lifelink, feeds Florian
-chaos;add;Marauding Blight-Priest;3-mana body: every lifegain drains the table
-chaos;add;Blood Artist;2-mana body that drains on every death, wipes included
+chaos;add;Bitterblossom;A flying body every turn for 2 mana
+chaos;add;Desecration Demon;6/6 flyer for 4, opponents feed it creatures to stop the swing
+chaos;add;Valgavoth, Harrower of Souls;4/4 flyer with ward, grows and draws when opponents lose life
 grave;brief;;Draw and a way back from a full graveyard, rocks for the curve
 grave;picks;3;
 grave;cut;Laboratory Drudge;Needs a full graveyard first
