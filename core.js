@@ -168,7 +168,7 @@ function exportList(d){
 }
 
 /* ---------- Scryfall ---------- */
-const CACHE_KEY = 'sfcache-v3', WEEK = 7*864e5;
+const CACHE_KEY = 'sfcache-v4', WEEK = 7*864e5;
 function readCache(){ try { return JSON.parse(localStorage.getItem(CACHE_KEY)) || {}; } catch { return {}; } }
 function writeCache(c){ try { localStorage.setItem(CACHE_KEY, JSON.stringify(c)); } catch {} }
 const fuzzyImg = (name, v='normal') => `https://api.scryfall.com/cards/named?fuzzy=${encodeURIComponent(name)}&format=image&version=${v}`;
@@ -179,6 +179,7 @@ function slim(card){
   return {name:card.name, type:card.type_line || f.type_line || '', cmc:card.cmc ?? 0,
           ci:(card.color_identity || []).join(''), legal:(card.legalities || {}).commander || '', gc:!!card.game_changer,
           cost:card.mana_cost ?? f.mana_cost ?? '', produced:(card.produced_mana || []).join(''),
+          toks:(card.all_parts || []).filter(p => p.component === 'token' && p.id !== card.id).map(p => p.id),
           small:iu.small, normal:iu.normal, art:iu.art_crop, uri:card.scryfall_uri, t:Date.now()};
 }
 async function loadCards(extra = []){
@@ -210,6 +211,45 @@ async function loadCards(extra = []){
   }
   writeCache(cache);
   cardsReady = true;
+}
+/* ---------- tokens: which tokens a card makes (Scryfall's related parts) ---------- */
+let tokens = {};          // Scryfall id -> {name, pt, col, text, set, cn}
+/* Fetch the tokens of every loaded card that aren't known yet. Resolves true if anything new arrived. */
+async function loadTokens(){
+  const cache = readCache();
+  const ids = [...new Set(Object.values(cards).flatMap(c => c.toks || []))];
+  const need = [];
+  for (const id of ids){ if (tokens[id]) continue; const hit = cache['tok:' + id]; if (hit) tokens[id] = hit; else need.push(id); }
+  for (let i = 0; i < need.length; i += 75){
+    try {
+      const r = await fetch('https://api.scryfall.com/cards/collection', {
+        method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({identifiers:need.slice(i, i+75).map(id => ({id}))})});
+      for (const t of (await r.json()).data || []){
+        const f = t.oracle_text !== undefined ? t : (t.card_faces || [{}])[0];
+        const x = {name:t.name, pt:t.power !== undefined ? `${t.power}/${t.toughness}` : '',
+                   col:(t.colors || []).join(''), text:f.oracle_text || '', set:t.set.toUpperCase(), cn:t.collector_number};
+        tokens[t.id] = cache['tok:' + t.id] = x;
+      }
+    } catch(e){ console.warn('Scryfall tokens', e); }
+    if (i + 75 < need.length) await new Promise(r => setTimeout(r, 120));
+  }
+  if (need.length) writeCache(cache);
+  return need.length > 0;
+}
+/* the distinct tokens a set of cards makes; tokens that only differ in printing count once */
+const tokenKey = t => [t.name, t.pt, t.col, t.text].join('|');
+function tokensOf(names){
+  const out = new Map();
+  for (const n of names) for (const id of info(n).toks || []){
+    const t = tokens[id]; if (t && !out.has(tokenKey(t))) out.set(tokenKey(t), {...t, from:n});
+  }
+  return out;
+}
+/* tokens the deck's options bring that the deck doesn't make yet */
+function newTokens(d, adds){
+  const have = tokensOf([...d.now.keys()]), add = tokensOf(adds);
+  return [...add].filter(([k]) => !have.has(k)).map(([, t]) => t);
 }
 /* Look one card up by (possibly sloppy) name. Returns its info with the canonical name, or null. */
 async function lookup(name){
@@ -372,7 +412,7 @@ function crossStats(){
 return {$, esc, state, FILES, HEAD, TYPE_ORDER, BASICS, FLAG_TEXT,
   tagsOf, hasTags, isLand, themeOf, roleDefs, health, autoTag, tagsCsv, landRange, typeRanges,
   fmtDate, fmtShort, joinNames, plural, dot, field, parseCSV, fetchText,
-  load, loadCards, lookup, autocomplete, info, flags, img, pic, typeOf, ready:() => cardsReady,
+  load, loadCards, loadTokens, tokensOf, newTokens, lookup, autocomplete, info, flags, img, pic, typeOf, ready:() => cardsReady,
   deckById, findDeck, inDeck, hasMenu, nightNo, pColor, cmdAt, exportList,
   deckStats, playerStats, crossStats};
 })();

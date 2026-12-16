@@ -4,7 +4,7 @@
 'use strict';
 const {$, esc, state, FILES, HEAD, BASICS, FLAG_TEXT, fmtDate, plural, dot, field,
        tagsOf, hasTags, isLand, roleDefs, autoTag, tagsCsv,
-       load, loadCards, lookup, autocomplete, info, flags, deckById, inDeck, hasMenu, nightNo, exportList} = CL;
+       load, loadCards, loadTokens, newTokens, lookup, autocomplete, info, flags, deckById, inDeck, hasMenu, nightNo, exportList} = CL;
 
 const LS_TOKEN = 'cl-admin-token', LS_DRAFT = 'cl-admin-draft-v1', LS_MENU = 'cl-admin-menu-v1';
 const ls = {
@@ -279,16 +279,23 @@ function menuRow(d, kind, x, i){
     <button class="icon-btn sm" data-act="menu-del" data-kind="${kind}" data-i="${i}" aria-label="Remove ${esc(x.card)}">×</button></li>`;
 }
 /* every card that could come in, all decks, ready to paste into a proxy printer */
+/* plus the tokens those cards make that the deck doesn't make yet, as "1 Name (SET) number" */
 function printList(){
-  return state.decks.filter(x => menu[x.id].add.length)
-    .map(x => `${x.name}\n${menu[x.id].add.map(a => `1 ${a.card}`).join('\n')}`).join('\n\n');
+  return state.decks.filter(x => menu[x.id].add.length).map(x => {
+    const adds = menu[x.id].add.map(a => a.card);
+    const toks = newTokens(x, adds).map(t => `1 ${t.name} (${t.set}) ${t.cn}`);
+    return [x.name, ...adds.map(n => `1 ${n}`), ...toks].join('\n');
+  }).join('\n\n');
 }
+let tokensAsked = false;
 function printCard(){
+  if (!tokensAsked){ tokensAsked = true; loadTokens().then(n => { tokensAsked = false; if (n && tab === 'menu') renderMenuTab(); }); }
   const txt = printList(), n = Object.values(menu).reduce((t, m) => t + m.add.length, 0);
+  const nt = state.decks.reduce((t, x) => t + (menu[x.id].add.length ? newTokens(x, menu[x.id].add.map(a => a.card)).length : 0), 0);
   return `<div class="card pad"><div class="sw-head"><h3 class="card-h">Print list · all decks</h3>
-      <span class="count">${plural(n, 'card')} to print</span>
+      <span class="count">${plural(n, 'card')} + ${plural(nt, 'new token')} to print</span>
       <button class="btn ghost" data-act="copy-print" ${n ? '' : 'disabled'}>Copy</button></div>
-    <p class="hint">Every card that could come in, grouped by deck, one "1 Card name" per line. Cuts are left out: they're already printed.</p>
+    <p class="hint">Every card that could come in, grouped by deck, one "1 Card name" per line, followed by the tokens those cards make that the deck doesn't make yet. One of each token: add more where a deck makes a pile of them. Cuts are left out: they're already printed.</p>
     <textarea readonly rows="10" id="print-list">${esc(txt)}</textarea></div>`;
 }
 function renderMenuTab(){
